@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>MakeMyTrip - Home</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="#">MakeMyTrip</a>
+        <div class="collapse navbar-collapse">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item">
+                    <a class="nav-link" href="/">All Tickets</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/bookTicket">Book Ticket</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<div class="container">
+    <h2 class="mb-4">All Booked Tickets</h2>
+    <table class="table table-bordered table-striped">
+        <thead class="table-dark">
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>DOB</th>
+                <th>Gender</th>
+                <th>DOJ</th>
+                <th>Source</th>
+                <th>Destination</th>
+                <th>Status</th>
+                <th>Train No</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="ticket : ${alltickets}">
+                <td th:text="${ticket.ticketId}">1</td>
+                <td th:text="${ticket.name}">John Doe</td>
+                <td th:text="${ticket.email}">john@example.com</td>
+                <td th:text="${ticket.dob}">1990-01-01</td>
+                <td th:text="${ticket.gender}">Male</td>
+                <td th:text="${ticket.doj}">2025-05-10</td>
+                <td th:text="${ticket.source}">Delhi</td>
+                <td th:text="${ticket.destination}">Mumbai</td>
+                <td th:text="${ticket.ticketStatus}">CONFIRMED</td>
+                <td th:text="${ticket.trainNum}">12345</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>
